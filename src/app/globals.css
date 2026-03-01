@@ -1,0 +1,121 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── CSS Custom Properties ─── */
+:root {
+  --color-bg: #FFFFFF;
+  --color-bg-secondary: #F8F9FA;
+  --color-text: #0F1624;
+  --color-text-secondary: #475569;
+  --color-accent: #C19B6D;
+  --color-border: #E2E8F0;
+  --color-card: #FFFFFF;
+  --color-nav: rgba(255, 255, 255, 0.85);
+}
+
+.dark {
+  --color-bg: #0D1117;
+  --color-bg-secondary: #0F1624;
+  --color-text: #F8F9FA;
+  --color-text-secondary: #94A3B8;
+  --color-accent: #C19B6D;
+  --color-border: #1E293B;
+  --color-card: #1E293B;
+  --color-nav: rgba(13, 17, 23, 0.85);
+}
+
+/* ─── Base Styles ─── */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-[var(--color-bg)] text-[var(--color-text)] transition-colors duration-300;
+    font-family: "Inter", system-ui, sans-serif;
+  }
+
+  ::selection {
+    @apply bg-bronze/30 text-charcoal;
+  }
+
+  .dark ::selection {
+    @apply bg-bronze/30 text-offwhite;
+  }
+
+  /* Scrollbar styling */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--color-bg);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-accent);
+    border-radius: 4px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-accent);
+    opacity: 0.8;
+  }
+}
+
+/* ─── Component Utilities ─── */
+@layer components {
+  /* Glass morphism effect for navbar */
+  .glass-nav {
+    background: var(--color-nav);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  /* Bronze gradient text */
+  .text-gradient {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, #C19B6D, #D4B896, #C19B6D);
+  }
+
+  /* Section container */
+  .section-container {
+    @apply mx-auto max-w-7xl px-6 sm:px-8 lg:px-12;
+  }
+
+  /* Card hover effect */
+  .card-hover {
+    @apply transition-all duration-300;
+  }
+  .card-hover:hover {
+    @apply -translate-y-1;
+    box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.15);
+  }
+
+  /* Focus ring style */
+  .focus-ring {
+    @apply focus:outline-none focus:ring-2 focus:ring-bronze focus:ring-offset-2 focus:ring-offset-[var(--color-bg)];
+  }
+
+  /* Button base */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-bronze px-6 py-3 
+           font-medium text-charcoal transition-all duration-300 
+           hover:bg-bronze-light hover:shadow-lg hover:shadow-bronze/20 
+           focus-ring active:scale-[0.98];
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border-2 border-bronze 
+           px-6 py-3 font-medium text-bronze transition-all duration-300 
+           hover:bg-bronze hover:text-charcoal focus-ring active:scale-[0.98];
+  }
+}
+
+/* ─── Utility Classes ─── */
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
